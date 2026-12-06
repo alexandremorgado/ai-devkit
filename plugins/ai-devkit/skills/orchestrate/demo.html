@@ -6,12 +6,12 @@
 
     /* caption — the one line that names what this frame is teaching */
     .fo-cap { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; min-height: 1.2em; }
-    .fo-cap::after { content: "one task in \00B7  Fable plans, delegates every line"; }
-    .demo-seq[data-step="1"] .fo-cap::after { content: "3 briefs out \00B7  three model families, parallel worktrees"; }
-    .demo-seq[data-step="2"] .fo-cap::after { content: "core returns \00B7  routed to Kimi for cross-family review"; }
-    .demo-seq[data-step="3"] .fo-cap::after { content: "the cross-family audit finds a race \00B7  back to the same agent"; }
+    .fo-cap::after { content: "one task in \00B7  the lead plans what stays and what leaves"; }
+    .demo-seq[data-step="1"] .fo-cap::after { content: "the lead writes the core \00B7  one brief out for the sweep"; }
+    .demo-seq[data-step="2"] .fo-cap::after { content: "core written \00B7  sent to Kimi for cross-family review"; }
+    .demo-seq[data-step="3"] .fo-cap::after { content: "the cross-family audit finds a race \00B7  the lead fixes it"; }
     .demo-seq[data-step="4"] .fo-cap::after { content: "rev-2 clean \00B7  serial merges begin"; }
-    .demo-seq[data-step="5"] .fo-cap::after { content: "3 lanes closed \00B7  build green after every merge"; }
+    .demo-seq[data-step="5"] .fo-cap::after { content: "core, sweep and audit closed \00B7  build green after every merge"; }
 
     /* lead strip — the Fable main loop. Accent-filled, so it never reads as one more lane. */
     .fo-lead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -21,16 +21,16 @@
                     font-size: 11px; font-weight: 700; letter-spacing: .2px; padding: 3px 10px; border-radius: 999px;
                     background: var(--accent); color: #062722; }
     .fo-lead-act { flex: 1 1 auto; min-width: 0; font-size: 11.5px; line-height: 1.35; color: var(--text-secondary); min-height: 1.2em; }
-    .fo-lead-act::after { content: "decomposing into 3 briefs \00B7  goal \00B7  scope \00B7  acceptance criteria"; }
-    .demo-seq[data-step="1"] .fo-lead-act::after { content: "briefs out \00B7  three families, reviewing as lanes return"; }
-    .demo-seq[data-step="2"] .fo-lead-act::after { content: "core diff in \00B7  routed to Kimi for cross-family review"; }
-    .demo-seq[data-step="3"] .fo-lead-act::after { content: "audit finding accepted \00B7  core sent back, context warm"; }
+    .fo-lead-act::after { content: "planning \00B7  the dependent core stays, the sweep and the review leave"; }
+    .demo-seq[data-step="1"] .fo-lead-act::after { content: "writing the core itself \00B7  sweep briefed: fence, outcome, checks"; }
+    .demo-seq[data-step="2"] .fo-lead-act::after { content: "core diff out \00B7  another family reviews what the lead wrote"; }
+    .demo-seq[data-step="3"] .fo-lead-act::after { content: "audit finding checked against the code \00B7  fixing the race"; }
     .demo-seq[data-step="4"] .fo-lead-act::after { content: "reviewing the GPT sweep diff \00B7  then merging serially"; }
     .demo-seq[data-step="5"] .fo-lead-act::after { content: "done"; }
     .fo-lead-state { margin-left: auto; font-family: var(--mono); font-size: 10px; letter-spacing: .4px;
                      text-transform: uppercase; color: var(--accent-text); transition: color .4s ease; }
     .fo-lead-state::after { content: "planning"; }
-    .demo-seq[data-step="1"] .fo-lead-state::after { content: "dispatching"; }
+    .demo-seq[data-step="1"] .fo-lead-state::after { content: "writing"; }
     .demo-seq[data-step="2"] .fo-lead-state::after, .demo-seq[data-step="3"] .fo-lead-state::after { content: "reviewing"; }
     .demo-seq[data-step="4"] .fo-lead-state::after { content: "merging"; }
     .demo-seq[data-step="5"] .fo-lead-state::after { content: "\2713  done"; }
@@ -97,7 +97,7 @@
     .demo-seq[data-step="2"] .fo-sweep .fo-badge::after, .demo-seq[data-step="2"] .fo-audit .fo-badge::after,
     .demo-seq[data-step="3"] .fo-sweep .fo-badge::after { content: "running"; }
 
-    /* returned — the diff is on Fable's desk, waiting on a verdict */
+    /* returned — the diff is on the lead's desk, waiting on a verdict */
     .demo-seq[data-step="2"] .fo-core .fo-badge,
     .demo-seq[data-step="3"] .fo-audit .fo-badge,
     .demo-seq[data-step="4"] .fo-sweep .fo-badge {
@@ -106,6 +106,8 @@
     .demo-seq[data-step="2"] .fo-core .fo-badge::after,
     .demo-seq[data-step="3"] .fo-audit .fo-badge::after,
     .demo-seq[data-step="4"] .fo-sweep .fo-badge::after { content: "returned"; }
+    /* the core is the lead's own diff, so it is out for review rather than returned */
+    .demo-seq[data-step="2"] .fo-core .fo-badge::after { content: "in review"; }
 
     /* revising — the review found a defect and sent it back to the same agent */
     .demo-seq[data-step="3"] .fo-core .fo-badge {
@@ -150,15 +152,15 @@
     .fo-act { font-size: 11px; line-height: 1.35; color: var(--text-tertiary); min-height: 2.7em;
               transition: color .45s ease; }
     .fo-act::after { content: "awaiting brief"; }
-    .demo-seq[data-step="1"] .fo-core .fo-act::after { content: "worktree wt/core \00B7  boundary drafted"; }
-    .demo-seq[data-step="2"] .fo-core .fo-act::after { content: "returned \2014  SyncEngine.perform \2192  async throws"; }
-    .demo-seq[data-step="3"] .fo-core .fo-act::after { content: "cancel races the writer \2014  revising, same agent"; }
+    .demo-seq[data-step="1"] .fo-core .fo-act::after { content: "written by the lead \00B7  one context, no brief"; }
+    .demo-seq[data-step="2"] .fo-core .fo-act::after { content: "done \2014  SyncEngine.perform \2192  async throws"; }
+    .demo-seq[data-step="3"] .fo-core .fo-act::after { content: "cancel races the writer \2014  the lead fixes it"; }
     .demo-seq[data-step="4"] .fo-core .fo-act::after { content: "rev-2 \2713  accepted \00B7  merged first"; }
     .demo-seq[data-step="5"] .fo-core .fo-act::after { content: "in main \00B7  build green"; }
     .demo-seq[data-step="1"] .fo-sweep .fo-act::after { content: "worktree wt/sweep \00B7  61 call sites"; }
     .demo-seq[data-step="2"] .fo-sweep .fo-act::after { content: "own pace \2014  no lockstep with the others"; }
     .demo-seq[data-step="3"] .fo-sweep .fo-act::after { content: "still sweeping \00B7  subscription lane, $0 marginal"; }
-    .demo-seq[data-step="4"] .fo-sweep .fo-act::after { content: "diff returned \2014  Fable reviews it"; }
+    .demo-seq[data-step="4"] .fo-sweep .fo-act::after { content: "diff returned \2014  the lead reviews it"; }
     .demo-seq[data-step="5"] .fo-sweep .fo-act::after { content: "merged after core \00B7  build green"; }
     .fo-audit .fo-act::after { content: "awaiting the core diff"; }
     .demo-seq[data-step="1"] .fo-audit .fo-act::after { content: "queued \2014  reviews only what it did not write"; }
@@ -197,7 +199,7 @@
     <div class="fo-cap"><span class="demo-pulse"></span></div>
 
     <div class="fo-lead">
-      <span class="fo-lead-chip">Fable &middot; lead</span>
+      <span class="fo-lead-chip">Opus &middot; lead</span>
       <span class="fo-lead-act"></span>
       <span class="fo-lead-state"></span>
     </div>
@@ -206,7 +208,7 @@
       <div class="fo-lane fo-core">
         <div class="fo-head"><span class="fo-name">core</span><span class="fo-badge"><span class="fo-run"><span class="demo-pulse"></span></span></span></div>
         <div class="fo-work">sync engine &rarr; async/await</div>
-        <span class="fo-model fo-claude">Opus &middot; high</span>
+        <span class="fo-model fo-claude">the lead &middot; Opus</span>
         <div class="fo-act"></div>
       </div>
       <div class="fo-lane fo-sweep">
@@ -224,7 +226,7 @@
     </div>
 
     <div class="fo-sum">
-      <span class="fo-sum-text">3 briefs &middot; 3 model families &middot; 1 cross-family finding &mdash; <strong>Fable wrote 0 lines of code</strong></span>
+      <span class="fo-sum-text">1 lead &middot; 2 lanes &middot; 3 model families &middot; 1 cross-family finding &mdash; <strong>the lead wrote the core, a cheaper lane took the bulk</strong></span>
       <span class="fo-sum-note">no diff reviewed by the family that wrote it</span>
     </div>
   </div>

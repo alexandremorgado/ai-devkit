@@ -57,7 +57,7 @@ A skill is invoked by typing `/its-name` in Claude Code, or `$its-name` in Codex
 | A bug won't reproduce or won't die | `/ultrafix …the symptom…` | Isolated worktrees + structured logging → root cause + verified fix |
 | Want a second agent's take | `/codex-buddy review this branch` | Codex reviews or debugs independently; Claude cross-checks the findings |
 | Want a third, uncorrelated opinion | `/kimi-buddy review this branch` | Kimi tackles huge context, vision-plus-code, or long-horizon work; the primary agent cross-checks it |
-| A big task to orchestrate across agents | `/fable-orchestrator` | Fable plans, briefs, reviews, and merges while cheaper agents write every line of code; requires Fable as the main-loop model |
+| A big task to orchestrate across agents | `/orchestrate` | The lead keeps what depends on itself, hands bulk and independent tracks to cheaper agents, and gets another model family to review; works with any lead model |
 | The plan drifted from reality | `/update-branch-plan` | Conservatively syncs plan checkboxes with your commits |
 | Setting up the whole loop in a repo | `/devkit-init` | Analyzes the stack, proposes an adapted pipeline, then scaffolds only what you approve |
 
@@ -92,7 +92,7 @@ Exactly the contents of `skills/` — seventeen `SKILL.md` playbooks, no hooks, 
 | `ultrafix` | Debug a stubborn bug with isolated worktrees and structured logging. |
 | `codex-buddy` | Bring in Codex as a second agent for review, a second opinion, debugging, or delegated implementation. |
 | `kimi-buddy` | Bring in Kimi for a third opinion, huge-context analysis, vision-plus-code reasoning, or long-horizon coding. |
-| `fable-orchestrator` | Turn a Fable-model Claude Code session into a tech lead: Fable plans, briefs, reviews, and merges while cheaper agents (Claude tiers, Codex, Kimi, any agent CLI) write every line of code. Works only when the session's main-loop model is Fable. |
+| `orchestrate` | Make a Claude Code session a working lead for a big task: it keeps what depends on itself, hands mechanical bulk and independent tracks to cheaper agents (Claude tiers, Codex, Kimi, any agent CLI), and has another model family review the result. Works with any lead model. |
 | `devkit-init` | Analyze a repo's stack, propose an adapted development pipeline, then scaffold the approved skills and process docs behind three gates. |
 
 The live **[Catalog](https://alexandremorgado.github.io/ai-devkit/catalog.html)** is the always-current list, with a copy-paste example and the full playbook on every skill's page.

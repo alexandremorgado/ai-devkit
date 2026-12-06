@@ -250,22 +250,21 @@ const SESSIONS = {
       ['ok', 'Renamed — review the diff with <span class="t-accent">git diff</span>'],
     ],
   },
-  'fable-orchestrator': {
-    title: 'your-repo — claude (fable)',
-    about: 'the fable-orchestrator skill routing one task across three model families: Fable plans and reviews, cheaper agents write the code',
+  'orchestrate': {
+    title: 'your-repo — claude',
+    about: 'the orchestrate skill leading one task: the lead writes the dependent core, a cheaper agent takes the mechanical sweep, and another model family reviews',
     lines: [
-      ['cmd', '/fable-orchestrator migrate the sync layer to async/await'],
+      ['cmd', '/orchestrate migrate the sync layer to async/await'],
       ['blank'],
-      ['out', 'Model check: <span class="t-accent">Fable</span> · orchestrating (judgment stays here; code goes to agents)'],
-      ['out', 'Plan: 3 briefs · core (Claude Opus) · call-site sweep (GPT-6 Luna) · cross-family audit (Kimi K3)'],
-      ['out', 'Dispatched to parallel worktrees · board live:'],
-      ['txt', 'core&nbsp;· sync engine → async/await · Opus · high&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; · running'],
-      ['txt', 'sweep · 61 call sites&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; · GPT-6 Luna · max · running'],
+      ['out', 'Plan: core stays with the <span class="t-accent">lead</span> (dependent chain) · call-site sweep → GPT-6 Luna · review → Kimi K3'],
+      ['out', 'Lead writes the core · sweep dispatched to its own worktree · board live:'],
+      ['txt', 'core&nbsp;· sync engine → async/await · lead · Opus · high · writing'],
+      ['txt', 'sweep · 61 call sites&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; · GPT-6 Luna · max&nbsp;&nbsp; · running'],
       ['txt', 'audit · cross-family review&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; · Kimi K3 · quality&nbsp; · queued'],
-      ['out', 'audit returned · the Opus diff races cancel against the pending writer → core sent back to the same agent'],
+      ['out', 'audit returned · the core races cancel against the pending writer → the lead checks the finding and fixes it'],
       ['out', 'core rev-2 <span class="t-accent">✓</span> · sweep <span class="t-accent">✓</span> · audit <span class="t-accent">✓</span> · merging serially, one build per merge'],
       ['blank'],
-      ['ok', '3 lanes closed · Fable wrote <span class="t-accent">0 lines</span> of code itself'],
+      ['ok', '2 lanes closed · the lead wrote the core, a cheaper agent took the <span class="t-accent">61-site sweep</span>'],
     ],
   },
   'create-issue': {
@@ -722,18 +721,18 @@ function journeyHtml(base) {
 // steps skipped, an estimated time saved, and an animated follow-up flow. Flow nodes that name a
 // shipped skill link to its catalog page. Trusted template data — authored here, never user input.
 const PICK_SCENARIOS = [
-  { id: 'orchestrate', icon: 'ti-compass', label: 'A big task, orchestrated', sub: 'Fable plans; agents write the code', title: 'your-repo — claude (fable)',
+  { id: 'orchestrate', icon: 'ti-compass', label: 'A big task, orchestrated', sub: 'The lead keeps the core; agents take the rest', title: 'your-repo — claude',
     steps: [
-      { cls: 'cmd', html: `<span class="pr">&gt;</span> <span class="c">/fable-orchestrator migrate the sync layer to async/await</span>`, why: `One command turns the top model into a tech lead. It plans, briefs, and reviews instead of typing.` },
-      { cls: 'out', html: `Model check: <span class="gd">Fable</span> · this skill only runs on the Fable model`, why: `The gate is explicit. On Opus or Sonnet, the skill stops and says so because there is no tier gap.` },
-      { cls: 'out', html: `Plan: <span class="gd">3 briefs</span> · core (Opus · high) · sweep (GPT-6 Luna · max) · audit (Kimi K3 · quality)`, why: `Lanes are picked by distinct strength and marginal cost. A CLI on a subscription you already pay for is a free parallel executor.` },
-      { cls: 'out', html: `3 parallel worktrees · the Kimi lane audits the <span class="gd">Opus</span> diff`, why: `A reviewer never shares a model family with the author because same-family models share blind spots.` },
-      { cls: 'ok', html: `&#10003; Merged serially · Fable authored <span class="gd">0 lines</span> itself`, why: `Fable handles each decision while cheaper agents generate the long implementation.` },
+      { cls: 'cmd', html: `<span class="pr">&gt;</span> <span class="c">/orchestrate migrate the sync layer to async/await</span>`, why: `One command makes the session a lead. It decides which pieces leave its context and which stay.` },
+      { cls: 'out', html: `Plan: core <span class="gd">stays with the lead</span> · sweep (GPT-6 Luna · max) · audit (Kimi K3 · quality)`, why: `A dependent chain is cheapest in one context. Mechanical bulk and a second family's review are what delegation is good at.` },
+      { cls: 'out', html: `Lead writes the core · <span class="gd">61 call sites</span> go to a cheaper agent in its own worktree`, why: `The brief carries a fence, the outcome, and how to check it. A CLI on a subscription you already pay for is a cheap parallel executor.` },
+      { cls: 'out', html: `The Kimi lane audits the <span class="gd">Opus</span> diff · finds a race · the lead fixes it`, why: `A reviewer never shares a model family with the author because same-family models share blind spots.` },
+      { cls: 'ok', html: `&#10003; Merged serially · the board shows every lane, model, and cost`, why: `You see who did what and what it cost, and the lead checked each lane's evidence before accepting it.` },
     ],
-    tail: `That's <span class="gd">/fable-orchestrator</span>: Fable leads, cheaper models type. Fable-model sessions only.`,
-    byHand: ['Feed the whole task to one expensive context', 'Watch the top model burn tokens typing boilerplate', 'Re-explain everything after every compaction', 'Review the work with the same eyes that wrote it'],
-    saved: '≈ half the tokens', savedNote: 'with an independent review',
-    flow: [{ label: '/fable-orchestrator', slug: 'fable-orchestrator', on: true }, { label: '/smart-commit', slug: 'smart-commit' }, { label: '/ensure-tests', slug: 'ensure-tests' }, { label: '/finish-branch', slug: 'finish-branch' }] },
+    tail: `That's <span class="gd">/orchestrate</span>: the lead keeps what depends on itself and hands off the rest. Works with any lead model.`,
+    byHand: ['Feed the whole task to one expensive context', 'Watch the top model burn tokens on a mechanical sweep', 'Re-explain everything after every compaction', 'Review the work with the same eyes that wrote it'],
+    saved: '≈ a third cheaper', savedNote: 'Opus leading Sonnet agents, per Anthropic',
+    flow: [{ label: '/orchestrate', slug: 'orchestrate', on: true }, { label: '/smart-commit', slug: 'smart-commit' }, { label: '/ensure-tests', slug: 'ensure-tests' }, { label: '/finish-branch', slug: 'finish-branch' }] },
   { id: 'issue', icon: 'ti-bug', label: 'Report a bug, properly', sub: 'one sentence → a tracked issue', title: 'your-repo — claude',
     steps: [
       { cls: 'cmd', html: `<span class="pr">&gt;</span> <span class="c">/create-issue users stay logged in after deleting their account</span>`, why: `You report the problem in one sentence — that's the whole input.` },
@@ -816,7 +815,7 @@ const PICK_TRUST = [
 function pickHomeHtml(assets) {
   const known = new Set(assets.filter((a) => a.type === 'skill' || a.type === 'tool').map((a) => a.slug));
   // The skill a dev would run for each scenario; null = no single command (send them to Start here).
-  const USE_NOW = { orchestrate: 'fable-orchestrator', issue: 'create-issue', commit: 'smart-commit', migrate: null, tests: 'ensure-tests', release: 'cut-rc', think: 'deepthink' };
+  const USE_NOW = { orchestrate: 'orchestrate', issue: 'create-issue', commit: 'smart-commit', migrate: null, tests: 'ensure-tests', release: 'cut-rc', think: 'deepthink' };
   const scenarios = {};
   for (const p of PICK_SCENARIOS) {
     const un = USE_NOW[p.id];
@@ -849,9 +848,9 @@ function pickHomeHtml(assets) {
 function skillsShowcaseHtml(assets) {
   const all = assets.filter((a) => a.type === 'skill' || a.type === 'tool');
   if (!all.length) return '';
-  // Curated showcase: fable-orchestrator leads (it lands centered first), and a few skills sit out of the deck.
+  // Curated showcase: orchestrate leads (it lands centered first), and a few skills sit out of the deck.
   const HIDE = new Set(['cleanup', 'ship-release', 'update-branch-plan']);
-  const ORDER = ['fable-orchestrator', 'create-issue', 'issue-to-branch', 'smart-commit', 'ensure-tests', 'finish-branch', 'cut-rc', 'deepthink', 'devkit-init'];
+  const ORDER = ['orchestrate', 'create-issue', 'issue-to-branch', 'smart-commit', 'ensure-tests', 'finish-branch', 'cut-rc', 'deepthink', 'devkit-init'];
   const rank = (a) => { const i = ORDER.indexOf(a.slug); return i === -1 ? ORDER.length + 1 : i; };
   const deck = all.filter((a) => !HIDE.has(a.slug)).sort((x, y) => rank(x) - rank(y) || (x.slug < y.slug ? -1 : 1));
   const cards = deck.map((a) => {
