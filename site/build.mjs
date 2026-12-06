@@ -731,7 +731,7 @@ const PICK_SCENARIOS = [
     ],
     tail: `That's <span class="gd">/orchestrate</span>: the lead keeps what depends on itself and hands off the rest. Works with any lead model.`,
     byHand: ['Feed the whole task to one expensive context', 'Watch the top model burn tokens on a mechanical sweep', 'Re-explain everything after every compaction', 'Review the work with the same eyes that wrote it'],
-    saved: '≈ a third cheaper', savedNote: 'Opus leading Sonnet agents, per Anthropic',
+    saved: 'top-tier tokens', savedNote: 'spent on judgment, not on bulk',
     flow: [{ label: '/orchestrate', slug: 'orchestrate', on: true }, { label: '/smart-commit', slug: 'smart-commit' }, { label: '/ensure-tests', slug: 'ensure-tests' }, { label: '/finish-branch', slug: 'finish-branch' }] },
   { id: 'issue', icon: 'ti-bug', label: 'Report a bug, properly', sub: 'one sentence → a tracked issue', title: 'your-repo — claude',
     steps: [

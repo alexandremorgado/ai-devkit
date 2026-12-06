@@ -151,7 +151,7 @@
     /* lane activity line */
     .fo-act { font-size: 11px; line-height: 1.35; color: var(--text-tertiary); min-height: 2.7em;
               transition: color .45s ease; }
-    .fo-act::after { content: "awaiting brief"; }
+    .fo-act::after { content: "planned"; }
     .demo-seq[data-step="1"] .fo-core .fo-act::after { content: "written by the lead \00B7  one context, no brief"; }
     .demo-seq[data-step="2"] .fo-core .fo-act::after { content: "done \2014  SyncEngine.perform \2192  async throws"; }
     .demo-seq[data-step="3"] .fo-core .fo-act::after { content: "cancel races the writer \2014  the lead fixes it"; }
@@ -159,7 +159,7 @@
     .demo-seq[data-step="5"] .fo-core .fo-act::after { content: "in main \00B7  build green"; }
     .demo-seq[data-step="1"] .fo-sweep .fo-act::after { content: "worktree wt/sweep \00B7  61 call sites"; }
     .demo-seq[data-step="2"] .fo-sweep .fo-act::after { content: "own pace \2014  no lockstep with the others"; }
-    .demo-seq[data-step="3"] .fo-sweep .fo-act::after { content: "still sweeping \00B7  subscription lane, $0 marginal"; }
+    .demo-seq[data-step="3"] .fo-sweep .fo-act::after { content: "still sweeping \00B7  a cheaper lane on its own clock"; }
     .demo-seq[data-step="4"] .fo-sweep .fo-act::after { content: "diff returned \2014  the lead reviews it"; }
     .demo-seq[data-step="5"] .fo-sweep .fo-act::after { content: "merged after core \00B7  build green"; }
     .fo-audit .fo-act::after { content: "awaiting the core diff"; }
@@ -213,7 +213,7 @@
       </div>
       <div class="fo-lane fo-sweep">
         <div class="fo-head"><span class="fo-name">sweep</span><span class="fo-badge"><span class="fo-run"><span class="demo-pulse"></span></span></span></div>
-        <div class="fo-work">61 call sites updated</div>
+        <div class="fo-work">61 call sites to update</div>
         <span class="fo-model fo-openai">GPT-6 Luna &middot; max</span>
         <div class="fo-act"></div>
       </div>
