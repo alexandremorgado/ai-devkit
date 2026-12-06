@@ -124,7 +124,7 @@ The skills chain into one loop — from "someone found a bug" to "PR opened". Us
 | A bug won't reproduce or won't die | `/ultrafix …the symptom…` | Isolated worktrees + structured logging → root cause + verified fix |
 | Want a second agent's take | `/codex-buddy review this branch` | Codex reviews or debugs independently; Claude cross-checks the findings |
 | Want a third, uncorrelated opinion | `/kimi-buddy review this branch` | Kimi tackles huge context, vision-plus-code, or long-horizon work; the primary agent cross-checks it |
-| A big task to orchestrate across agents | `/fable-orchestrator` | Fable plans, briefs, reviews, and merges while cheaper agents write every line of code; requires Fable as the main-loop model |
+| A big task to orchestrate across agents | `/orchestrate` | The lead keeps what depends on itself, hands bulk and independent tracks to cheaper agents, and gets another model family to review; works with any lead model |
 | The plan drifted from reality | `/update-branch-plan` | Conservatively syncs plan checkboxes with your commits |
 | Setting up the whole loop in a repo | `/devkit-init` | Analyzes the stack, proposes an adapted pipeline, then scaffolds only what you approve |
 
