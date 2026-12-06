@@ -544,9 +544,9 @@ function usageBlock(a) {
     ? 'This skill only runs when you ask for it by name — the agent never starts it on its own.'
     : 'You can also just describe the task in plain words — the agent picks the skill up by itself.';
   const term = SESSIONS[a.slug] ? `<p class="hint" style="margin-top:14px">What a run looks like:</p>${terminalHtml(SESSIONS[a.slug])}` : '';
-  // Claude-Code-only assets have no Codex form — surface the frontmatter `requires` line instead.
+  // Assets written for Claude Code still ship in the Codex plugin — say so, and surface the frontmatter `requires` line.
   const platformHint = a.platform === 'claude-code'
-    ? `Claude Code only — this skill has no Codex form.${a.requires ? ` <strong>Requires:</strong> ${esc(a.requires)}.` : ''}`
+    ? `Written for Claude Code. The Codex plugin carries it too (<code>$${esc(a.name)}</code>), but its steps assume Claude Code features.${a.requires ? ` <strong>Requires:</strong> ${esc(a.requires)}.` : ''}`
     : `That&rsquo;s the Claude Code form — in Codex, type <code>$${esc(a.name)}</code> instead, or just name the skill in plain words.`;
   return `<div class="usage"><h2>How to use it</h2>
 <p>Comes with the <strong>ai-devkit</strong> plugin (<a href="../getting-started.html">install — two commands</a>). Once installed, type this in any repo:</p>
