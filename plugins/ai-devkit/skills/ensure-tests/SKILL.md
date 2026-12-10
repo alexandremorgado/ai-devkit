@@ -190,7 +190,7 @@ Update the plan's **Test Plan** / test checklist with the Edit tool, applying co
    An append-only note never makes a false "done" claim, unlike flipping a box prematurely.
 3. **Do NOT commit here.** `ensure-tests` often runs mid-development; leave the edited plan for the next `smart-commit` or `finish-branch` (which finalize and commit the plan). Surface the edit in the Phase 7 report so it isn't lost.
 
-> If the sibling `update-branch-plan` skill is installed, you may delegate this step to it (`--auto`); otherwise the inline logic above is sufficient. Rationale: this closes the gap where `ensure-tests` reads the plan (Phase 0) but never writes back, while keeping the conservative, append-only default that prevents premature "tested ✓" claims during iteration.
+> If the sibling `update-branch-plan` skill is installed, you may delegate this step to it (`--auto`); otherwise the inline logic above is sufficient. Rationale: the plan gets the test evidence this run produced, and the append-only default prevents premature "tested ✓" claims during iteration.
 
 ## Quality Standards (adapt to your framework)
 
