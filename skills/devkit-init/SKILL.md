@@ -87,7 +87,7 @@ For each in-scope stage, find the tool(s) that fit the target stack:
 **Do not use a hardcoded skill list — it drifts and goes wrong.** Discover the live catalog and classify each skill *from its own frontmatter crossed with the host you found in Phase 2*. The full procedure — catalog-discovery order, the disposition matrix, the host/path matrix, and how to validate a generated skill — is in **`references/catalog-discovery.md`**; follow it as written. In short:
 
 - **Scope** = the dev-process **pipeline skills** (issue → … → release, plus helpers like cleanup / deepthink / update-branch-plan). **Exclude `publish: private` internal tools** (e.g. an internal benchmarking tool) from a general adoption.
-- **Disposition = declared `portability` × VCS-host/tool match** (frontmatter `platform` says which agent a skill runs on — `cross` or `claude-code` — and says nothing about VCS-host dependence):
+- **Disposition = declared `portability` × VCS-host/tool match** (frontmatter `platform` is the skill's origin platform — `ios`, `android`, `backend`, `web` or `cross`, per `docs/content-model.md` — and says nothing about VCS-host dependence):
   - **portable + host matches** (e.g. a `gh` skill on a GitHub repo) → **use as-is** (config-only).
   - **portable but host differs** (a `gh` skill on GitLab) → it's effectively **adaptable** — swap `gh`→`glab` etc.
   - **adaptable** → **regenerate** a repo-local version, keeping the workflow and swapping the tooling, using the skill's own `adaptation_notes` + "Adapt to your platform" prompt.

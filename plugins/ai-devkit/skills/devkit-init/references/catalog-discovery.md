@@ -31,8 +31,8 @@ For each discovered skill, read its frontmatter `name`, `portability`, `platform
   pipeline; mention them, but don't scaffold them unless the user explicitly asks.
 
 ## 3. Disposition matrix (portability × host)
-`platform` says which agent a skill runs on (`cross` or `claude-code`), not which VCS host it
-needs. Cross the
+`platform` is the skill's origin platform (`ios`, `android`, `backend`, `web` or `cross`, per
+`docs/content-model.md`), not the VCS host it needs. Cross the
 declared **`portability`** with the **VCS host / tooling you found in Phase 2**:
 
 | Declared `portability` | Host/tool match? | Disposition |

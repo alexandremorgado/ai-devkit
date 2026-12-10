@@ -206,6 +206,12 @@ git config "branch.$BRANCH_NAME.issueUrl" "$REPO_URL/issues/$ISSUE_NUMBER"
 git config "branch.$BRANCH_NAME.issueTitle" "$ISSUE_TITLE"
 ```
 
+**Verify metadata was stored** (both must succeed):
+```bash
+git config --get "branch.$BRANCH_NAME.issue" || echo "ERROR: Failed to store issue number"
+git config --get "branch.$BRANCH_NAME.issueUrl" || echo "ERROR: Failed to store issue URL"
+```
+
 ### Phase 8: Generate & Commit Development Plan
 
 Commit the plan immediately — not just stage it. A staged-only plan
