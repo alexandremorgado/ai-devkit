@@ -8,7 +8,7 @@ than any one stack.
 ## Branch Documentation Template
 
 Create `Docs/branches/feature-[semantic-name].md` (or wherever this repo keeps planning docs) with
-this structure:
+this structure. Its implementation phases are illustrative: name and size them after the issue's actual work.
 
 ```markdown
 # Feature: [Issue Title]

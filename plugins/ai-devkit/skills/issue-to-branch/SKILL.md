@@ -72,7 +72,7 @@ The generated development plan is a **research-backed hypothesis**. When you beg
 ### Phase 1: Parse Input & Route
 
 ```bash
-# Detect --simple flag (backward compat)
+# Detect --simple flag (explicit simple-branch route)
 if [[ "$ARGS" == --simple* ]]; then
     ARGS="${ARGS#--simple}"
     ARGS="${ARGS#"${ARGS%%[![:space:]]*}"}"
@@ -206,15 +206,9 @@ git config "branch.$BRANCH_NAME.issueUrl" "$REPO_URL/issues/$ISSUE_NUMBER"
 git config "branch.$BRANCH_NAME.issueTitle" "$ISSUE_TITLE"
 ```
 
-**Verify metadata was stored** (all three must succeed):
-```bash
-git config --get "branch.$BRANCH_NAME.issue" || echo "ERROR: Failed to store issue number"
-git config --get "branch.$BRANCH_NAME.issueUrl" || echo "ERROR: Failed to store issue URL"
-```
-
 ### Phase 8: Generate & Commit Development Plan
 
-**CRITICAL**: The plan must be committed immediately — not just staged. A staged-only plan
+Commit the plan immediately — not just stage it. A staged-only plan
 is lost if any subsequent phase errors, resets staging, or the session ends unexpectedly.
 
 For complex features, create documentation:
@@ -354,7 +348,7 @@ Quick branch creation without GitHub issue analysis — just provide a text desc
 
 **For simple branch workflow, read**: `simple-branch.md`
 
-Plain text that doesn't match a GitHub issue reference (`#123` or URL) automatically routes to the simple branch workflow. The `--simple` flag is still supported for backward compatibility and for the no-description variant.
+Plain text that doesn't match a GitHub issue reference (`#123` or URL) automatically routes to the simple branch workflow. The `--simple` flag selects the simple workflow explicitly, including the no-description variant.
 
 ## Supporting Files
 
