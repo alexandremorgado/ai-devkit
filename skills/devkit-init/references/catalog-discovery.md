@@ -6,10 +6,9 @@ note: How devkit-init finds the skill catalog, decides what each skill becomes, 
 
 # Catalog discovery, disposition & host paths
 
-`devkit-init` must never classify skills from a hardcoded list — the list drifts and goes
-wrong (it has before: buckets that name `smart-commit`/`cleanup` as portable when their frontmatter
-says `adaptable`, and that omit `issue-to-branch`/`update-branch-plan` entirely). Always discover the
-live catalog and read each skill's **own frontmatter**.
+`devkit-init` must never classify skills from a hardcoded list — a list drifts from the skills'
+frontmatter (wrong `portability`, missing skills). Always discover the live catalog and read each
+skill's **own frontmatter**.
 
 ## 1. Catalog discovery (deterministic order)
 Find the catalog in this order; stop at the first that resolves, and tell the user which you used:
@@ -32,7 +31,8 @@ For each discovered skill, read its frontmatter `name`, `portability`, `platform
   pipeline; mention them, but don't scaffold them unless the user explicitly asks.
 
 ## 3. Disposition matrix (portability × host)
-`platform` is `cross` for every skill, so it tells you nothing about host-dependence. Cross the
+`platform` says which agent a skill runs on (`cross` or `claude-code`), not which VCS host it
+needs. Cross the
 declared **`portability`** with the **VCS host / tooling you found in Phase 2**:
 
 | Declared `portability` | Host/tool match? | Disposition |
@@ -43,8 +43,8 @@ declared **`portability`** with the **VCS host / tooling you found in Phase 2**:
 | `platform-specific` | — | **study-only**, or generate a repo-local equivalent from research |
 | (no catalog skill for a stage) | — | **generate** a repo-local conventions skill from what you discovered |
 
-> `create-issue`, `issue-to-branch`, and `finish-branch` are tagged `portable` but are `gh`-bound —
-> on a non-GitHub host they fall into the **adapt** row, not use-as-is.
+> `create-issue` and `issue-to-branch` are tagged `portable` but are `gh`-bound — on a non-GitHub
+> host they fall into the **adapt** row, not use-as-is.
 
 ## 4. Host & path matrix (write where THIS agent loads skills)
 Detect which agent is running (you know your own identity; if ambiguous, look for `.claude/` vs
