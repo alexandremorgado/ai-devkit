@@ -60,7 +60,7 @@ gh search issues "keywords" --repo "$REPO" --limit 20
 
 ### Phase 3: Codebase Analysis
 
-Use the Task tool to investigate: search for mentioned classes/methods/errors, trace dependencies, find TODOs in affected areas, check test coverage, and extract relevant snippets.
+Investigate directly: search for mentioned classes/methods/errors, trace dependencies, find TODOs in affected areas, check test coverage, and extract relevant snippets. Hand this to a subagent only when it is a wide, multi-file investigation you could not finish in a handful of tool calls.
 
 ### Phase 4: Label Management
 
