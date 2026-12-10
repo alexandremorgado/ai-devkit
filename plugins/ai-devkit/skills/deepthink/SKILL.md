@@ -37,7 +37,6 @@ $ARGUMENTS
 - Think through implementation complexity.
 
 ### 3. Deep Analysis
-- Use step-by-step reasoning through each component.
 - Document assumptions and validate them.
 - Consider edge cases and failure modes.
 - Analyze performance implications.
@@ -97,4 +96,4 @@ $ARGUMENTS
 - **Security**: handle secrets and sensitive data per the project's model.
 - **Documentation**: if the repo keeps branch plans, record the chosen approach there (e.g. `Docs/branches/<branch>.md`).
 
-Now engage in extended analytical thinking to deliver a thorough, well-reasoned solution.
+Deliver the analysis in the sections above, ending with the recommended approach and its implementation strategy.
