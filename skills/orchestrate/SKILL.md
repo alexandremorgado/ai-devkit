@@ -65,7 +65,7 @@ Pin the lanes you rely on as agent files in `.claude/agents/`, each with a `mode
 | Lane | Work | Pin |
 | --- | --- | --- |
 | `implementer` | Feature work from a precise brief | Opus, `medium` |
-| `mechanic` | Decided, mechanical work with a way to check it: renames, boilerplate, bulk transforms | Sonnet, `high` |
+| `mechanic` | Decided, mechanical work with a way to check it: renames, boilerplate, bulk transforms | Sonnet, `medium` |
 | lookup | Read-only searches and greps that return a short answer | Haiku |
 | `reviewer` | Verification, and review when no second family is available | Opus, `high` |
 | external CLI | Review and second opinions from another model family; bulk on a subscription you already pay for | `codex-buddy`, `kimi-buddy`, or any agent CLI |
