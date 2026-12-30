@@ -38,7 +38,7 @@ $ARGUMENTS
 - ✅ After an explicit request ("add tests for X")
 - ✅ When CI tests fail
 - ❌ NOT during initial planning
-- ❌ NOT during active feature development (unless a test is needed to drive it)
+- ✅ During implementation when a regression test or focused check adds useful evidence
 
 ## Phase 0: Detect Stack, Base Branch & Scope
 

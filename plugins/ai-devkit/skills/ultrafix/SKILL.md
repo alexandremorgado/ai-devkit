@@ -23,15 +23,15 @@ $ARGUMENTS
 
 ## Validation and Test Scope
 
-Test commands and test creation require explicit user authorization in the current session or an active test-owning skill (`ensure-tests`, `finish-branch`, `generating-tests`, `modernize-tests`). If that authority is absent, use manual, runtime, log, or static evidence and report skipped test validation.
-
-**Writing tests is banned by default (HARD).** Never create, extend, or rewrite test files unless I explicitly ask in the session or a test-owning skill is running (`ensure-tests`, `finish-branch`, `generating-tests`, `modernize-tests`). If a session surfaces a genuine test opportunity (coverage gap on validated behavior, stale test, regression worth pinning), propose it and ask permission with `request_user_input`, naming what would be tested and why; write only after I approve. When a change breaks an existing test, fix the code; rewrite the test only when I say the test was wrong. Running tests follows the same gate: no runs during iteration, no fix→re-test loops. Delegation briefs carry the ban verbatim.
+Follow repository and session rules for local builds, test authoring, relevant tests and
+justified reruns. Respect standing permission, read-only work and any limits on costs,
+data transfers and live environments. Preserve coverage and report skipped checks.
 
 ## Workflow
 
 ### Phase 1: Reproduce or Gather Evidence
 
-Choose the smallest reproduction or diagnostic probe that fits the authorized scope. Prefer a manual, runtime, log, or static probe when no test authority is active. If `$REPRODUCE_CMD` is a test command, run it only at an authorized validation checkpoint.
+Choose the smallest reproduction or diagnostic probe within scope. Apply project gates to `$REPRODUCE_CMD`.
 
 ```bash
 # Detect the project's run or diagnostic command (CI workflow first, then manifest/Makefile) — don't hardcode it.
@@ -86,15 +86,15 @@ Conventions that pay off:
 
 ### Phase 5: Bounded Validation of Selected Hypotheses
 
-Use the smallest appropriate probe for each selected hypothesis and read the structured output. Test or reproduction commands that exercise tests require the authorization described above; otherwise use non-test evidence and record the skipped test validation:
+Use the smallest useful probe for each hypothesis. If a check is out of scope, use available evidence and report the gap.
 
 ```bash
-# At an explicitly authorized validation checkpoint:
+# Use the project runner for the selected probe:
 ( cd "../${ROOT##*/}-h2" && $REPRODUCE_CMD 2>&1 | tee /tmp/ultrafix-h2.log )
 grep '\[ULTRAFIX h2\]' /tmp/ultrafix-h2.log
 ```
 
-For flaky bugs, repeat a run only when the user explicitly authorizes that validation checkpoint. Do not run tests during iteration or start automatic fix → re-test loops.
+For flaky bugs, rerun with a concrete diagnostic hypothesis. Record each result.
 
 Each result confirms or kills a hypothesis. Kill the wrong ones explicitly — narrowing is progress. Report any skipped validation and remaining uncertainty.
 
@@ -104,10 +104,10 @@ Converge on one explanation supported end-to-end by the available evidence. Logs
 
 ### Phase 7: Implement One Minimal Fix + Report Evidence
 
-In the winning worktree (or back on `$BASE`), make the **smallest** change that addresses the root cause — no opportunistic refactors riding along. Validate at an explicitly authorized checkpoint when test authority exists; otherwise use non-test evidence and report the skipped test validation:
+In the winning worktree or on `$BASE`, make the smallest change that addresses the root cause. Run the reproducer through the project gate when in scope.
 
 ```bash
-# At an explicitly authorized validation checkpoint:
+# Use the project runner for the selected probe:
 $REPRODUCE_CMD 2>&1 | tee /tmp/ultrafix-verify.log
 ```
 
@@ -144,7 +144,7 @@ Reproduce or inspect → hypothesize → optionally isolate (worktree) → instr
 - **Evidence before fix.** Logs + isolation name the cause; you don't guess it.
 - **One hypothesis per authorized worktree.** Parallel probes are optional and must have useful, authorized scope.
 - **Minimal fix.** Address the root cause only; no drive-by refactors.
-- **Repeat validation only when explicitly authorized** for flakes; one run may be insufficient, and skipped validation must be reported.
+- **Investigate flakes.** State the hypothesis and preserve evidence from failed attempts.
 
 ### Cheatsheet
 - Worktree: `git worktree add -b ultrafix/hN ../repo-hN <base>` → `git worktree remove <path>`.
