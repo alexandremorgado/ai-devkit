@@ -94,6 +94,6 @@ git diff "$BASE_BRANCH..HEAD" --name-only --diff-filter=A | sed -n 's#^\(src\|li
 
 ## User Decision Points (stay within the 2-question budget)
 
-**No test evidence** — Header "No tests": `Run ensure-tests first (Recommended)` / `Proceed without` / `Abort`.
+**Missing test evidence** — obtain relevant evidence within existing permissions. Ask only for access or an exception that remains necessary.
 
 **Incomplete work** — Header "Incomplete": `Complete tasks first (Recommended)` / `Proceed with partial` / `Mark tasks deferred`.

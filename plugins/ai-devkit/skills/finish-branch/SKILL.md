@@ -144,10 +144,10 @@ fi
 
 ## Decision Logic
 
-**Proceed automatically when ALL of:** plan ≥90% · test evidence exists · no blocking TODOs or debug code.
+Run missing local validation through the repository’s normal gates. Proceed when the plan is at least 90% complete, required evidence exists and no hygiene blockers remain.
 
 **Ask the user ONLY when** (within the 2-question budget):
-- No test evidence → "Run ensure-tests first?"
+- Missing evidence beyond local permission → identify the specific decision or access needed.
 - Incomplete work (2+ unchecked tasks) → "Complete tasks first, or defer them?"
 - Hygiene issues found → "Clean up first, or proceed?"
 
